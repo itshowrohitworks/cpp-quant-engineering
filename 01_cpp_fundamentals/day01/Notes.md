@@ -97,7 +97,7 @@ F. Execute:
 ./main
 ```
 
-# How Python Executes the same program:
+# 2. How Python Executes the same program:
 ## In C++:
 - Compile before execution.
 - Produces native executable.
@@ -136,3 +136,65 @@ int main(){
 ```
 - In Python, you don't explicitly declare that a and b are integers while in C++, you declare their types.
 - This difference is fundamental to understanding memory, performance and programming language design.
+
+# 3. Why does this matter for quantitative finance?
+*Let's take an actual quant example:*
+- Suppose you want to calculate returns for one million stock prices.
+- The maths formula for simple return is:
+
+$$
+\boxed {R_t = \frac{P_t-P_{t-1}}{P_{t-1}}}
+$$
+Where,
+- P<sub>t = Current price.
+- P<sub>t-1 = Previous price.
+- R<sub>t = Return.
+
+## Python Implementation:
+```
+from unittest import result
+
+
+prices = [100, 105, 103, 110, 115]
+
+returns = []
+
+for i in range(1,len(prices)):
+    result = (prices[i] - prices[i - 1]) / prices[i - 1]
+    returns.append(result)
+
+print(returns)
+```
+
+## C++ Implementation:
+```
+#include <cstddef>
+#include <iostream>
+#include <vector>
+
+int main(){
+    std::vector<double> prices = {100, 105, 103, 110, 115};
+    
+    std::vector<double> returns;
+    returns.reserve(prices.size() - 1);
+
+    for(std::size_t i = 1; i < prices.size();++i){
+        double result = 
+        (prices[i] - prices[i - 1]) / prices[i - 1];
+        returns.push_back(result);
+    }
+    std::cout << "[";
+    for(double value : returns){
+        std::cout << value << " ";
+    }
+    std::cout << "]";
+    return 0;
+}
+```
+## Engineering observation:
+- this line:
+```
+returns.reserve(prices.size() - 1);
+```
+- We are telling the vector to reserve enough capacity for the expected results.
+- This can reduce repeated memory allocations while appending elements.
