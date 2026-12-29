@@ -96,3 +96,43 @@ F. Execute:
 ```
 ./main
 ```
+
+# How Python Executes the same program:
+## In C++:
+- Compile before execution.
+- Produces native executable.
+- Static type system.
+- Compiler optimizations.
+
+## In Python:
+- Usually runs through an interpreter.
+- CPython compiles to bytecode.
+- Dynamic type system.
+- Executes through a virtual machine.
+
+- Python isn't simply interpreted line by line. CPython normally compiles source into bytecode, which its virtual machine executes.
+
+## For example codes:
+### Python:
+```
+def calculate(a,b):
+    return a + b
+
+print(calculate(5,6))
+```
+
+### C++:
+```
+#include <iostream>
+
+int calculate(int a,int b){
+    return a + b;
+}
+
+int main(){
+    std::cout << calculate(5,6) << "\n";
+    return 0;
+}
+```
+- In Python, you don't explicitly declare that a and b are integers while in C++, you declare their types.
+- This difference is fundamental to understanding memory, performance and programming language design.
