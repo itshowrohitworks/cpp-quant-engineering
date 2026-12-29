@@ -143,8 +143,9 @@ int main(){
 - The maths formula for simple return is:
 
 $$
-\boxed {R_t = \frac{P_t-P_{t-1}}{P_{t-1}}}
+\boxed{R_t = \frac{P_t - P_{t-1}}{P_{t-1}}}
 $$
+
 Where,
 - P<sub>t = Current price.
 - P<sub>t-1 = Previous price.
